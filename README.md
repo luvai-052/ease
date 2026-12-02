@@ -1,3 +1,5 @@
+<img src="Icon/AppIcon.png" width="128" alt="Ease icon">
+
 # Ease
 
 A calm break reminder for the Mac, built around one idea: during an eye break, your eyes should be **off the screen**, looking 20 feet away.
