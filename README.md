@@ -24,4 +24,9 @@ This builds `Ease.app`, installs it to `~/Applications` and launches it.
 
 - See a break right now: `pkill -x Ease; open --env EASE_DEMO=short ~/Applications/Ease.app` (or `EASE_DEMO=long`), or Settings → Break Screen → Preview.
 - Run the whole loop in under a minute (minutes become seconds): `pkill -x Ease; open --env EASE_FAST=1 ~/Applications/Ease.app`
+- Snapshot the menu or About window: `EASE_DEMO=menu` or `EASE_DEMO=about` (with `EASE_SNAPSHOT=<folder>`).
 - Back to normal: `pkill -x Ease; open ~/Applications/Ease.app`
+
+---
+
+Built by Luvai. Find more apps at [luvai.dev](https://luvai.dev).

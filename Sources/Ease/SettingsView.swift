@@ -10,6 +10,7 @@ struct SettingsView: View {
             SmartPauseTab().tabItem { Label("Smart Pause", systemImage: "pause.circle") }
             ScheduleTab().tabItem { Label("Schedule", systemImage: "calendar") }
             SoundsTab().tabItem { Label("Sounds", systemImage: "speaker.wave.2") }
+            AboutTab().tabItem { Label("About", systemImage: "info.circle") }
         }
         .frame(width: 560, height: 520)
     }

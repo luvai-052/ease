@@ -15,6 +15,7 @@ struct MenuPopover: View {
             week
             Divider().opacity(0.5)
             footer
+            MakerLine()
         }
         .padding(18)
         .frame(width: 320)

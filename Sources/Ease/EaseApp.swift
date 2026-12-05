@@ -44,7 +44,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let demo = ProcessInfo.processInfo.environment["EASE_DEMO"] {
             // EASE_DEMO=short|long starts a break a second after launch (handy for checking the design).
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
-                self?.scheduler.startBreak(demo == "long" ? .long : .short)
+                guard let self else { return }
+                if demo == "menu" {
+                    // EASE_DEMO=menu opens the menu popover (and snapshots it with EASE_SNAPSHOT).
+                    self.togglePopover()
+                    Snapshot.windowNumberProvider = { [weak self] in self?.popover.contentViewController?.view.window?.windowNumber }
+                    Snapshot.schedule(label: "menu", at: [1.0])
+                    return
+                }
+                if demo == "about" {
+                    let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 470),
+                                     styleMask: [.titled, .closable], backing: .buffered, defer: false)
+                    w.contentView = NSHostingView(rootView: AboutTab())
+                    w.title = "About Ease"; w.center(); w.makeKeyAndOrderFront(nil)
+                    NSApp.activate(ignoringOtherApps: true)
+                    Snapshot.windowNumberProvider = { w.windowNumber }
+                    Snapshot.schedule(label: "about", at: [1.0])
+                    return
+                }
+                self.scheduler.startBreak(demo == "long" ? .long : .short)
                 if let err = SceneRenderer.compileError { FileHandle.standardError.write(Data("shader: \(err)\n".utf8)) }
             }
         }
