@@ -27,6 +27,10 @@ This builds `Ease.app`, installs it to `~/Applications` and launches it.
 - Snapshot the menu or About window: `EASE_DEMO=menu` or `EASE_DEMO=about` (with `EASE_SNAPSHOT=<folder>`).
 - Back to normal: `pkill -x Ease; open ~/Applications/Ease.app`
 
+## License
+
+Ease is released under the [MIT License](LICENSE). You are free to use, change and share it, as long as the copyright notice comes with it.
+
 ---
 
 Built by Luvai. Find more apps at [luvai.dev](https://luvai.dev).
