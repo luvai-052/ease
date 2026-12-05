@@ -35,8 +35,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         popover.behavior = .transient
         popover.animates = true
-        popover.contentViewController = NSHostingController(rootView: MenuPopover(
+        let host = NSHostingController(rootView: MenuPopover(
             scheduler: scheduler, stats: stats, openSettings: { [weak self] in self?.openSettings() }))
+        // We size the popover ourselves (see fitPopover) so it never overflows its own frame.
+        host.sizingOptions = []
+        popover.contentViewController = host
 
         scheduler.onPhaseChange = { [weak self] old, new in self?.phaseChanged(from: old, to: new) }
         scheduler.onTick = { [weak self] in self?.updateStatusItem() }
@@ -125,10 +128,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if popover.isShown {
             popover.performClose(nil)
         } else {
+            fitPopover()
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             popover.contentViewController?.view.window?.makeKey()
             NSApp.activate(ignoringOtherApps: true)
         }
+    }
+
+    /// Measures the menu's SwiftUI content and makes the popover exactly that size.
+    private func fitPopover() {
+        guard let host = popover.contentViewController as? NSHostingController<MenuPopover> else { return }
+        let size = host.sizeThatFits(in: NSSize(width: 320, height: 2000))
+        if ProcessInfo.processInfo.environment["EASE_SNAPSHOT"] != nil {
+            FileHandle.standardError.write(Data("popover size: \(size)\n".utf8))
+        }
+        if size.width > 0, size.height > 0 { popover.contentSize = NSSize(width: 320, height: ceil(size.height)) }
     }
 
     private func openSettings() {

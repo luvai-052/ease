@@ -18,7 +18,8 @@ struct MenuPopover: View {
             MakerLine()
         }
         .padding(18)
-        .frame(width: 320)
+        .frame(width: 320, alignment: .top)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     // MARK: Header
